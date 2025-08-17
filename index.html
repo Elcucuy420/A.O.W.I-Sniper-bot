@@ -1,0 +1,47 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<title>A.O.W.I — Actions HUD • Pro v8 (offline)</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div>🤖 <b>A.O.W.I</b> Actions HUD <span class="mut">• Pro v8 (offline, OCR-lite)</span></div>
+  <div id="state" class="mut">Ready</div>
+</header>
+
+<main class="wrap">
+  <section class="bar">
+    <input id="files" type="file" accept="image/*" multiple>
+    <label>Price <input id="price" type="number" step="0.01" placeholder="3335.69"></label>
+    <label>ATR(14) <input id="atr" type="number" step="0.01" placeholder="14.0"></label>
+    <select id="posture">
+      <option value="std" selected>Classic+</option>
+      <option value="aggr">Aggressive</option>
+      <option value="safe">Conservative</option>
+    </select>
+    <select id="view">
+      <option value="cards" selected>Cards HUD</option>
+      <option value="exec">A.O.W.I Execution</option>
+    </select>
+    <button id="analyzeBtn" class="primary">Analyze</button>
+  </section>
+
+  <section class="grid">
+    <div class="panel">
+      <div class="h">Snapshots</div>
+      <table id="snaps" class="table"></table>
+      <div class="h">Logs</div>
+      <pre id="logs" class="panel" style="height:220px;overflow:auto;background:#0f1520"></pre>
+    </div>
+    <div>
+      <div id="tickets"></div>
+      <div id="exec" class="exec hidden"></div>
+    </div>
+  </section>
+</main>
+<footer class="footer">Works fully offline on GitHub Pages. Optional OCR is built-in and non-blocking (digits-only heuristic). Provide Price & ATR to anchor absolute levels.</footer>
+<script src="script.js"></script>
+</body></html>
